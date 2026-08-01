@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal KBM Kelas 11 - Semester Gasal</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #334155;
+            --table-header: #1e293b;
+            --table-alt: #162032;
+            --badge-bg: rgba(59, 130, 246, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e2e8f0;
+            --table-header: #f1f5f9;
+            --table-alt: #f8fafc;
+            --badge-bg: rgba(37, 99, 235, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-area i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .logo-area h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--border-color);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            width: 100%;
+            flex: 1;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--accent-color), #1d4ed8);
+            color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.3);
+        }
+
+        .welcome-banner h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-banner p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* Class Selection Tabs (F1-F8) */
+        .tab-container {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            scrollbar-width: thin;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-color);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Schedule Content Card */
+        .schedule-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .schedule-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .schedule-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .badge {
+            background-color: var(--badge-bg);
+            color: var(--accent-color);
+            padding: 0.35rem 0.85rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.925rem;
+        }
+
+        th, td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--table-header);
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:hover td {
+            background-color: var(--table-alt);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .time-col {
+            font-weight: 600;
+            color: var(--accent-color);
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        /* Utility Hidden Class */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .welcome-banner { padding: 1.5rem; }
+            .welcome-banner h2 { font-size: 1.35rem; }
+            header { padding: 1rem; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="logo-area">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h1>Portal Jadwal Kelas 11</h1>
+        </div>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggleBtn" title="Ganti Tema">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-banner">
+            <h2>Semester Gasal Tahun Ajaran 2026/2027</h2>
+            <p>Pilih ruang kelas di bawah ini (F1 sampai F8) untuk melihat rincian jadwal Kegiatan Belajar Mengajar (KBM) harian.</p>
+        </div>
+
+        <!-- Navigation Tabs for F1 - F8 -->
+        <div class="tab-container" id="classTabs">
+            <button class="tab-btn active" onclick="switchClass('F1')">Kelas XI F1</button>
+            <button class="tab-btn" onclick="switchClass('F2')">Kelas XI F2</button>
+            <button class="tab-btn" onclick="switchClass('F3')">Kelas XI F3</button>
+            <button class="tab-btn" onclick="switchClass('F4')">Kelas XI F4</button>
+            <button class="tab-btn" onclick="switchClass('F5')">Kelas XI F5</button>
+            <button class="tab-btn" onclick="switchClass('F6')">Kelas XI F6</button>
+            <button class="tab-btn" onclick="switchClass('F7')">Kelas XI F7</button>
+            <button class="tab-btn" onclick="switchClass('F8')">Kelas XI F8</button>
+        </div>
+
+        <!-- Content Sections for F1 to F8 -->
+        
+        <!-- XI F1 -->
+        <div id="F1" class="tab-content active">
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h3>Jadwal Pelajaran Kelas XI F1</h3>
+                    <span class="badge">Fase F - Kelas 11</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hari</th>
+                                <th>Waktu</th>
+                                <th>Jam Ke</th>
+                                <th>Mata Pelajaran & Pengajar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="9"><b>Senin</b></td>
+                                <td>07.00 - 09.00</td>
+                                <td>-</td>
+                                <td>KAIH Bermasyarakat dan Gemar Belajar (Upacara, Literasi)</td>
+                            </tr>
+                            <tr><td>09.00 - 09.30</td><td>1</td><td>B. Indonesia (Anisningsih, S.Pd.)</td></tr>
+                            <tr><td>09.30 - 10.00</td><td>2</td><td>B. Indonesia (Suhadi, S.Pd.)</td></tr>
+                            <tr><td>10.00 - 10.30</td><td>3</td><td>B. Indonesia (Suroto, S.Pd.)</td></tr>
+                            <tr><td>10.30 - 11.00</td><td>4</td><td>B. Inggris (Aulia Zahroyat, S.Pd.)</td></tr>
+                            <tr><td>11.00 - 12.15</td><td>-</td><td>KAIH Makan Bergizi dan Beribadah</td></tr>
+                            <tr><td>12.15 - 12.45</td><td>5</td><td>B. Inggris (Dwi Kartika, S.Pd.)</td></tr>
+                            <tr><td>12.45 - 13.15</td><td>6</td><td>B. Jawa (Burhanie Yuswanta, S.Pd.)</td></tr>
+                            <tr><td>13.15 - 14.15</td><td>7-8</td><td>B. Jawa / Biologi</td></tr>
+                            <!-- Tambahkan baris hari lain sesuai kebutuhan -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- XI F2 -->
+        <div id="F2" class="tab-content">
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h3>Jadwal Pelajaran Kelas XI F2</h3>
+                    <span class="badge">Fase F - Kelas 11</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hari</th>
+                                <th>Waktu</th>
+                                <th>Jam Ke</th>
+                                <th>Mata Pelajaran & Pengajar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="5"><b>Senin</b></td>
+                                <td>07.00 - 09.00</td>
+                                <td>-</td>
+                                <td>KAIH Upacara & Literasi</td>
+                            </tr>
+                            <tr><td>09.00 - 09.30</td><td>1</td><td>B. Indonesia (Anita Yuliawati, S.Pd.)</td></tr>
+                            <tr><td>09.30 - 10.00</td><td>2</td><td>B. Indonesia (Suhadi, S.Pd.)</td></tr>
+                            <tr><td>10.00 - 10.30</td><td>3</td><td>B. Indonesia (Suroto, S.Pd.)</td></tr>
+                            <tr><td>10.30 - 11.00</td><td>4</td><td>B. Inggris (Aulia Zahroyat, S.Pd.)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- XI F3 -->
+        <div id="F3" class="tab-content">
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h3>Jadwal Pelajaran Kelas XI F3</h3>
+                    <span class="badge">Fase F - Kelas 11</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hari</th>
+                                <th>Waktu</th>
+                                <th>Jam Ke</th>
+                                <th>Mata Pelajaran & Pengajar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="4"><b>Senin</b></td>
+                                <td>09.00 - 09.30</td>
+                                <td>1</td>
+                                <td>B. Indonesia (Anita Yuliawati, S.Pd.)</td>
+                            </tr>
+                            <tr><td>09.30 - 10.00</td><td>2</td><td>B. Indonesia (Suhadi, S.Pd.)</td></tr>
+                            <tr><td>10.00 - 10.30</td><td>3</td><td>B. Indonesia (Suroto, S.Pd.)</td></tr>
+                            <tr><td>10.30 - 11.00</td><td>4</td><td>B. Inggris (Aulia Zahroyat, S.Pd.)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- XI F4 -->
+        <div id="F4" class="tab-content">
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h3>Jadwal Pelajaran Kelas XI F4</h3>
+                    <span class="badge">Fase F - Kelas 11</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Hari</th><th>Waktu</th><th>Jam Ke</th><th>Mata Pelajaran & Pengajar</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><b>Senin</b></td><td>09.00 - 11.00</td><td>1-4</td><td>Matakuliah/Pelajaran Umum F4</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- XI F5 -->
+        <div id="F5" class="tab-content">
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h3>Jadwal Pelajaran Kelas XI F5</h3>
+                    <span class="badge">Fase F - Kelas 11</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Hari</th><th>Waktu</th><th>Jam Ke</th><th>Mata Pelajaran & Pengajar</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><b>Senin</b></td><td>09.00 - 11.00</td><td>1-4</td><td>Matakuliah/Pelajaran Umum F5</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- XI F6 -->
+        <div id="F6" class="tab-content">
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h3>Jadwal Pelajaran Kelas XI F6</h3>
+                    <span class="badge">Fase F - Kelas 11</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Hari</th><th>Waktu</th><th>Jam Ke</th><th>Mata Pelajaran & Pengajar</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><b>Senin</b></td><td>09.00 - 11.00</td><td>1-4</td><td>Matakuliah/Pelajaran Umum F6</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- XI F7 -->
+        <div id="F7" class="tab-content">
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h3>Jadwal Pelajaran Kelas XI F7</h3>
+                    <span class="badge">Fase F - Kelas 11</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Hari</th><th>Waktu</th><th>Jam Ke</th><th>Mata Pelajaran & Pengajar</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><b>Senin</b></td><td>09.00 - 11.00</td><td>1-4</td><td>Matakuliah/Pelajaran Umum F7</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- XI F8 -->
+        <div id="F8" class="tab-content">
+            <div class="schedule-card">
+                <div class="schedule-header">
+                    <h3>Jadwal Pelajaran Kelas XI F8</h3>
+                    <span class="badge">Fase F - Kelas 11</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr><th>Hari</th><th>Waktu</th><th>Jam Ke</th><th>Mata Pelajaran & Pengajar</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><b>Senin</b></td><td>09.00 - 11.00</td><td>1-4</td><td>Matakuliah/Pelajaran Umum F8</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026/2027 Portal Akademik Kelas 11. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Tabs and Theme Switcher -->
+    <script>
+        function switchClass(classId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show target tab content and activate button
+            document.getElementById(classId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Dark/Light Theme Switcher Logic
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+    </
